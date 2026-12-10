@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FormFlow</title>
+  <style>
+    body { font-family: Arial; background: #f2f2f2; display: flex; justify-content: center; padding-top: 60px; }
+    .card { background: white; padding: 30px; border-radius: 12px; width: 350px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #6c5ce7; }
+    p { text-align: center; color: #666; font-size: 14px; }
+    input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; background: #6c5ce7; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #5a4bd1; }
+    #message { text-align: center; margin-top: 12px; color: green; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>FormFlow</h1>
+    <p>Create beautiful forms in seconds</p>
+    <input id="name" type="text" placeholder="Your Name" />
+    <input id="email" type="email" placeholder="Your Email" />
+    <button onclick="submitForm()">Join Waitlist</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    async function submitForm() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  if (!name || !email) {
+    document.getElementById('message').innerText = "Please fill both fields";
+    document.getElementById('message').style.color = "red";
+    return;
+  }
+  document.getElementById('message').innerText = "Sending to backend...";
+  try {
+    const res = await fetch('http://localhost:5000/join', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email })
+    });
+    const data = await res.json();
+    document.getElementById('message').innerText = data.message + " 🎉";
+    document.getElementById('message').style.color = "green";
+  } catch (e) {
+    document.getElementById('message').innerText = "Backend not running! Check VS Code";
+    document.getElementById('message').style.color = "red";
+  }
+}
+  </script>
+</body>
+</html>
