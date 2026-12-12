@@ -34,7 +34,7 @@
   }
   document.getElementById('message').innerText = "Sending to backend...";
   try {
-    const res = await fetch('http://localhost:5000/join', {
+    const res = await fetch('http://13.51.79.89:5000/join', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email })
